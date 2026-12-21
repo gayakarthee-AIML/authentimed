@@ -8,7 +8,7 @@ import type { SampleKind } from '../types';
 import type { VizProps } from '.';
 
 export const KIND_COLOR: Record<SampleKind, string> = { typical: '#4c86ff', unusual: '#f2b24a', uncertain: '#c3cbdd' };
-const VERDICT: Record<SampleKind, string> = { typical: 'Within reference range', unusual: 'Unusual response', uncertain: 'Uncertain' };
+const VERDICT: Record<SampleKind, string> = { typical: 'Typical', unusual: 'Unusual', uncertain: 'Uncertain' };
 export const KIND_OPTIONS = [['typical', 'Typical'], ['unusual', 'Unusual'], ['uncertain', 'Uncertain']] as const;
 
 export function AnomalySide({ cue }: VizProps) {
@@ -16,14 +16,12 @@ export function AnomalySide({ cue }: VizProps) {
   return (
     <Reveal show={cue >= 4} className="mt-auto flex flex-col gap-5">
       <Choice label="New sample" value={sample} options={KIND_OPTIONS} onChange={(v) => setState({ sample: v })} />
-      <p className="note">
-        Proposed tools: Python and scikit-learn. Isolation Forest is a candidate algorithm. It has not been finalized, trained on real scans or validated.
-      </p>
+      <p className="text-[1.4rem] text-soft">Candidate model: Isolation Forest</p>
     </Reveal>
   );
 }
 
-const STEPS = ['Reference sample collection', 'Calibration', 'Feature extraction', 'Model training', 'New sample', 'Anomaly score'];
+const STEPS = ['Collect', 'Calibrate', 'Extract', 'Train', 'Scan', 'Score'];
 const S = 84;
 const X = (v: number) => 34 + v * S;
 const Y = (v: number) => 10 + (SPACE.h - v) * S * 0.8;
@@ -52,9 +50,8 @@ export function AnomalyMain({ cue }: VizProps) {
             <clipPath id="space"><rect x={X(0)} y={Y(SPACE.h)} width={S * SPACE.w} height={Y(0) - Y(SPACE.h)} /></clipPath>
           </defs>
           <path className="axis" d={`M${X(0)} ${Y(SPACE.h)}V${Y(0)}H${X(SPACE.w)}`} fill="none" />
-          <text x={X(SPACE.w)} y={Y(0) + 24} textAnchor="end">Optical feature 1</text>
-          <text transform={`translate(${X(0) - 14} ${Y(SPACE.h)}) rotate(-90)`} textAnchor="end">Optical feature 2</text>
-          <text x={X(0)} y={Y(0) + 24}>Simplified 2D view of many dimensions. Simulated points.</text>
+          <text x={X(SPACE.w)} y={Y(0) + 24} textAnchor="end">Feature 1</text>
+          <text transform={`translate(${X(0) - 14} ${Y(SPACE.h)}) rotate(-90)`} textAnchor="end">Feature 2</text>
 
           <g clipPath="url(#space)">
             <motion.path d={lines.outer} fill="none" stroke="#f2b24a" strokeWidth="2" strokeDasharray="7 6" initial={{ opacity: 0 }} animate={{ opacity: cue >= 2 ? 0.95 : 0 }} transition={{ duration: 0.9 }} />
@@ -64,10 +61,10 @@ export function AnomalyMain({ cue }: VizProps) {
             <motion.circle key={i} cx={X(p[0])} cy={Y(p[1])} fill="#7e9be0" fillOpacity="0.62" initial={{ r: 0 }} animate={{ r: cue >= 1 ? 4.2 : 0 }} transition={{ delay: (i % 40) * 0.018, duration: 0.35 }} />
           ))}
           <Reveal2 show={cue >= 2}>
-            <text className="strong" x={X(1.0)} y={Y(5.5)}>Known reference samples</text>
+            <text className="strong" x={X(1.0)} y={Y(5.5)}>Reference samples</text>
             <line className="axis" x1={X(2.1)} y1={Y(5.4)} x2={X(3.4)} y2={Y(3.7)} />
             <line x1={X(7.1)} y1={Y(5.45)} x2={X(6.0)} y2={Y(4.75)} stroke="#f2b24a" strokeOpacity="0.6" />
-            <text x={X(6.9)} y={Y(5.6)} style={{ fill: '#f2b24a' }}>Conceptual anomaly threshold</text>
+            <text x={X(6.9)} y={Y(5.6)} style={{ fill: '#f2b24a' }}>Threshold</text>
           </Reveal2>
 
           {/* The other two examples stay as faint outlines so the audience can compare positions. */}
@@ -81,7 +78,7 @@ export function AnomalyMain({ cue }: VizProps) {
               <motion.circle r="10" fill="#fff" stroke="#070b15" strokeWidth="2" initial={{ cx: X(SPACE.w), cy: Y(6.4) }} animate={{ cx: sx, cy: sy, fill: cue >= 4 ? KIND_COLOR[kind] : '#ffffff' }} transition={{ duration: 1.1, ease: [0.3, 0, 0.2, 1], fill: { delay: 1.1, duration: 0.3 } }} />
               <motion.circle cx={sx} cy={sy} fill="none" stroke={KIND_COLOR[kind]} strokeWidth="2" initial={{ r: 10, opacity: 0 }} animate={cue >= 4 ? { r: 24, opacity: 1 } : {}} transition={{ delay: 0.9, duration: 0.4 }} />
               <motion.g initial={{ opacity: 0 }} animate={{ opacity: cue >= 4 ? 1 : 0 }} transition={{ delay: 1.1 }}>
-                <text className="strong" x={sx + 34} y={sy + 7} style={{ fontSize: 21, paintOrder: 'stroke', stroke: '#070b15', strokeWidth: 7 }}>{VERDICT[kind]}</text>
+                <text className="strong" x={sx + 34} y={sy + 7} style={{ fontSize: 26, paintOrder: 'stroke', stroke: '#070b15', strokeWidth: 7 }}>{VERDICT[kind]}</text>
               </motion.g>
             </g>
           )}
@@ -89,7 +86,7 @@ export function AnomalyMain({ cue }: VizProps) {
           {/* score scale */}
           <Reveal2 show={cue >= 2}>
             <g transform="translate(985 14)">
-              <text className="strong" x="-22" y="0">Anomaly score</text>
+              <text className="strong" x="-22" y="0">Score</text>
               <line x1="0" x2="0" y1={gauge(0.8)} y2={gauge(THRESHOLD.unusual)} stroke="#f2b24a" strokeWidth="5" />
               <line x1="0" x2="0" y1={gauge(THRESHOLD.unusual)} y2={gauge(THRESHOLD.typical)} stroke="#c3cbdd" strokeWidth="5" />
               <line x1="0" x2="0" y1={gauge(THRESHOLD.typical)} y2={gauge(0.35)} stroke="#4c86ff" strokeWidth="5" />
@@ -101,7 +98,6 @@ export function AnomalyMain({ cue }: VizProps) {
                   <path d="M-8 0l-14-8v16z" fill="#fff" />
                 </motion.g>
               )}
-              <text className="small" x="-22" y="482">Illustrative scale</text>
             </g>
           </Reveal2>
         </svg>

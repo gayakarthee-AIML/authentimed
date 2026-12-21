@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Choice } from '../components/Choice';
 import { Reveal } from '../components/Reveal';
 import { CHANNELS, gaussian, RGB_CHANNELS } from '../data/channels';
-import { PROFILE_A, SCAN_SHORT } from '../data/simulated';
+import { SCAN_SHORT } from '../data/simulated';
 import { setState, useStore } from '../hooks/store';
 import type { SpectralChannel } from '../types';
 import type { VizProps } from '.';
@@ -14,11 +14,6 @@ export function SensingSide({ cue }: VizProps) {
       <p className="text-[1.5rem] leading-[1.3] font-semibold">7Semi AS7343<br />14-Channel Spectral Sensor Module</p>
       <Reveal show={cue >= 2} className="mt-auto flex flex-col gap-5">
         <Choice label="Compare sensors" value={bands} options={[['rgb', 'Ordinary RGB'], ['multi', 'AS7343']]} onChange={(v) => setState({ bands: v })} />
-        <p className="note">
-          {bands === 'multi'
-            ? '14 channels are 11 overlapping bands centred in the visible range, one near-infrared band, one clear channel and one flicker channel. The last two are not colour bands.'
-            : 'Three broad bands blend many wavelengths together, so different spectra can produce the same RGB reading.'}
-        </p>
       </Reveal>
     </>
   );
@@ -55,9 +50,8 @@ export function SensingMain({ cue }: VizProps) {
     <>
     <Reveal show={cue >= 2} className="scrim" />
     <Reveal show={cue >= 2} className="absolute inset-x-0 bottom-0 h-[55%]">
-      <svg className="plot" viewBox={`0 0 ${W} 432`} key={bands} role="img" aria-label={multi ? 'Twelve filter bands of the AS7343 and the reading in each' : 'Three broad RGB bands and the reading in each'}>
-        <text className="strong" x={X0} y="14" style={{ fontSize: 18 }}>{multi ? 'Filter bands on the chip' : 'Filter bands of an RGB sensor'}</text>
-        <text x={X1} y="14" textAnchor="end" className="small">{multi ? 'Typical peak and width from the datasheet, heights normalized' : 'Generic RGB sensor, illustrative'}</text>
+      <svg className="plot" viewBox={`0 0 ${W} 400`} key={bands} role="img" aria-label={multi ? 'Twelve filter bands of the AS7343 and the reading in each' : 'Three broad RGB bands and the reading in each'}>
+        <text className="strong" x={X0} y="14" style={{ fontSize: 23 }}>{multi ? '12 filter bands' : '3 filter bands'}</text>
         {set.map((c, i) => (
           <g key={c.id}>
             <motion.path d={curve(c)} fill={c.color} stroke="none" initial={{ fillOpacity: 0 }} animate={{ fillOpacity: cue >= 2 ? 0.13 : 0 }} transition={{ delay: i * 0.06, duration: 0.5 }} />
@@ -67,8 +61,7 @@ export function SensingMain({ cue }: VizProps) {
         <line className="axis" x1={X0} x2={X1} y1={MID} y2={MID} />
         {[400, 500, 600, 700, 800, 900].map((nm) => <text key={nm} x={x(nm)} y={MID + 19} textAnchor={nm === 900 ? 'end' : 'middle'} className="small">{nm}{nm === 900 ? ' nm' : ''}</text>)}
 
-        <text className="strong" x={X0} y={MID + 48} style={{ fontSize: 18 }}>Measured response, one value per band</text>
-        <text x={X1} y={MID + 48} textAnchor="end" className="small">Simulated demonstration data</text>
+        <text className="strong" x={X0} y={MID + 48} style={{ fontSize: 23 }}>Response</text>
         <line className="axis" x1={X0} x2={X1} y1={LOW} y2={LOW} />
         {set.map((c, i) => {
           const h = Math.max(2, value(c, i) * 92);
@@ -80,9 +73,6 @@ export function SensingMain({ cue }: VizProps) {
             </g>
           );
         })}
-        <text x={X0} y={LOW + 50} className="small">
-          {multi ? `Some channels read almost nothing: a white LED emits little light there. ${PROFILE_A.filter((c) => c.status === 'ok').length} of 12 bands are usable here.` : 'Same light, three values.'}
-        </text>
       </svg>
     </Reveal>
     </>

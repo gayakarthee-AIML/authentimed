@@ -64,6 +64,7 @@ export interface Stage {
   id: number;
   name: string;
   title: string;
+  /** narration for the presenter and screen readers; not drawn on screen */
   explanation: string;
   /** full-width stages place their own text */
   layout: 'side' | 'free';

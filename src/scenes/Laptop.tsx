@@ -41,11 +41,8 @@ export function Laptop() {
     x.fillStyle = '#070b16';
     x.fillRect(0, 0, 768, 480);
     x.fillStyle = '#dfe7fa';
-    x.font = "500 30px 'Instrument Sans Variable', sans-serif";
-    x.fillText('Incoming scan', 44, 66);
-    x.fillStyle = '#7f8cab';
-    x.font = "400 21px 'Instrument Sans Variable', sans-serif";
-    x.fillText('Simulated demonstration data', 44, 98);
+    x.font = "500 38px 'Instrument Sans Variable', sans-serif";
+    x.fillText('Incoming scan', 44, 74);
     const max = Math.max(...STREAM.map((s) => s.counts));
     STREAM.forEach((s, i) => {
       const k = THREE.MathUtils.clamp(level * 1.6 - (i / 12) * 0.6, 0, 1);

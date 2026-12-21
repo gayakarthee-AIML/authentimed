@@ -47,6 +47,10 @@ Requires Node 20 or newer.
 
 Drag to orbit and scroll to zoom whenever the device is visible. The view resets on the next stage. Nothing ever advances by itself.
 
+## On-screen text
+
+Screens carry headlines and short labels only; one "Simulated data" tag covers the data stages. The full narration for each stage is the `explanation` field in `src/data/stages.ts`. Use it as speaker notes.
+
 ## Structure
 
 ```
@@ -84,13 +88,13 @@ GLB files need the served build, because a page opened by double-click cannot lo
 2. Correction, channel rejection and the graphs recalculate from those arrays. Set `SIGNAL_FLOOR` in `data/normalization.ts` from your own noise measurements; 1500 is a demonstration value.
 3. `REFERENCE_BAND` should come from repeated scans of known samples.
 4. Stage 07 uses invented 2D points and a small Isolation Forest in `data/featureSpace.ts`. Replace `REFERENCE` and `SAMPLES` with projected features exported from Python. `THRESHOLD` has to come from validation.
-5. Only then change the "simulated" labels. Search the source for `Simulated`, `simulated` and `Illustrative`.
+5. Only then change the "simulated" labels. The on-screen tag is in `src/components/Interface.tsx`.
 
 ## Scientific notes
 
 - AS7343 peaks and widths are typical values from the ams OSRAM datasheet DS001046 v6-00. Clear and Flicker are not wavelength bands, so they are not plotted.
 - White LEDs emit very little near 405 nm, 745 nm or 855 nm. F1, F8 and NIR are therefore rejected as low signal in the simulation, and may well be in the real device.
-- The dark level is exaggerated so that it is visible. Stage 05 says so on screen.
+- The dark level is exaggerated so that it is visible. Say so when you present stage 05.
 - The sensor chip is drawn larger than life. Enclosure, finishes and layout are conceptual.
 
 ## If something goes wrong

@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import type { VisualizationId } from '../types';
-import { AcquisitionMain, AcquisitionSide, IlluminationSide, PlacementSide } from './Hardware';
+import { IlluminationSide, PlacementSide } from './Hardware';
 import { AnomalyMain, AnomalySide } from './Anomaly';
 import { CalibrationMain, CalibrationSide } from './Calibration';
 import { FinaleMain, IntroMain } from './Hero';
@@ -17,7 +17,7 @@ export const VISUALIZATIONS: Record<VisualizationId, Viz> = {
   placement: { Side: PlacementSide },
   illumination: { Side: IlluminationSide },
   sensing: { Side: SensingSide, Main: SensingMain },
-  acquisition: { Side: AcquisitionSide, Main: AcquisitionMain },
+  acquisition: {},
   calibration: { Side: CalibrationSide, Main: CalibrationMain },
   fingerprint: { Side: FingerprintSide, Main: FingerprintMain },
   anomaly: { Side: AnomalySide, Main: AnomalyMain },

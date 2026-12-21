@@ -18,5 +18,3 @@ export function normalizeChannel(dark: number, white: number, sample: number): N
 
 export const normalize = (s: RawScan): NormalizedChannel[] =>
   s.dark.map((d, i) => normalizeChannel(d, s.white[i], s.sample[i]));
-
-export const usable = (n: NormalizedChannel[]) => n.filter((c) => c.status === 'ok').length;

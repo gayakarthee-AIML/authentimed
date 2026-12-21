@@ -50,7 +50,7 @@ body {
 
 /* ---------- type ---------- */
 .headline {
-  font-size: 3.7rem;
+  font-size: 4.3rem;
   line-height: 1.03;
   font-weight: 560;
   font-stretch: 88%;
@@ -58,7 +58,6 @@ body {
   text-wrap: balance;
 }
 .lede { font-size: 1.32rem; line-height: 1.5; color: var(--color-soft); text-wrap: pretty; }
-.note { font-size: 1.12rem; line-height: 1.45; color: #8b98b5; }
 .giant {
   font-size: 17.4rem;
   line-height: 1;
@@ -72,9 +71,8 @@ body {
 .side { position: absolute; left: 3.6rem; top: 9.5rem; width: 27rem; bottom: 8.4rem; display: flex; flex-direction: column; gap: 1.6rem; }
 .viz { position: absolute; left: 34.5rem; right: 3.6rem; top: 6.4rem; bottom: 7.2rem; }
 
-.topbar { position: absolute; left: 3.6rem; right: 3rem; top: 2.2rem; display: flex; align-items: center; justify-content: space-between; }
-.wordmark { font-size: 1.5rem; font-weight: 620; font-stretch: 88%; letter-spacing: -0.02em; }
-.tools { display: flex; gap: 0.3rem; }
+.topbar { position: absolute; left: 3.6rem; right: 3rem; top: 2.2rem; display: flex; align-items: center; gap: 1.6rem; min-height: 2.9rem; }
+.tools { margin-left: auto; display: flex; gap: 0.3rem; }
 .tool { width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border-radius: 50%; color: var(--color-soft); transition: color 0.2s, background 0.2s; }
 .tool:hover { color: var(--color-ink); background: #141c2e; }
 .tool svg { width: 1.3rem; height: 1.3rem; stroke-width: 1.7; }
@@ -109,7 +107,7 @@ body {
 .leader line { stroke: #8fa4d0; stroke-width: 1; opacity: 0.65; }
 .leader circle { fill: var(--color-ink); }
 .annotation { position: absolute; top: calc(var(--y) * 100%); max-width: 19rem; display: flex; flex-direction: column; gap: 0.15rem; }
-.annotation strong { font-size: 1.32rem; font-weight: 560; line-height: 1.25; }
+.annotation strong { font-size: 1.6rem; font-weight: 560; line-height: 1.25; }
 .annotation span { font-size: 1.08rem; line-height: 1.35; color: var(--color-soft); }
 .tag-wrap { position: absolute; inset: 0; }
 .tag { position: absolute; left: 0; top: 0; padding: 0.12rem 0.6rem; border-radius: 0.35rem; background: #0a1020e8; border: 1px solid #3d5185; font-size: 1.05rem; font-weight: 560; }
@@ -117,31 +115,31 @@ body {
 /* ---------- controls and lists ---------- */
 .choice { display: flex; flex-direction: column; gap: 0.6rem; }
 .choice > div { display: inline-flex; align-self: flex-start; border: 1px solid #2c3854; border-radius: 1.6rem; padding: 0.22rem; background: #080d18; }
-.choice button { padding: 0.6rem 1.15rem; border-radius: 1.4rem; font-size: 1.1rem; font-weight: 500; color: var(--color-soft); white-space: nowrap; transition: color 0.2s, background 0.2s; }
+.choice button { padding: 0.6rem 1.15rem; border-radius: 1.4rem; font-size: 1.25rem; font-weight: 500; color: var(--color-soft); white-space: nowrap; transition: color 0.2s, background 0.2s; }
 .choice button:hover { color: var(--color-ink); }
 .choice button[aria-checked='true'] { background: #dfe7fb; color: #0a0f1c; }
 .facts { display: flex; flex-direction: column; }
-.facts li { padding: 0.62rem 0; border-top: 1px solid var(--color-line); font-size: 1.15rem; color: #cbd5ea; line-height: 1.35; }
+.facts li { padding: 0.62rem 0; border-top: 1px solid var(--color-line); font-size: 1.5rem; color: #e2e9f8; line-height: 1.35; }
 .facts li:last-child { border-bottom: 1px solid var(--color-line); }
 
 /* ---------- graphs ---------- */
 .plot { width: 100%; height: 100%; display: block; overflow: visible; font-family: var(--font-sans); }
-.plot text { fill: #a3afc8; font-size: 16.5px; }
+.plot text { fill: #a3afc8; font-size: 20px; }
 .plot .strong { fill: #eef2fb; font-weight: 560; }
-.plot .small { font-size: 15.5px; }
+.plot .small { font-size: 18px; }
 .plot .grid { stroke: #1b2439; stroke-width: 1; }
 .plot .axis { stroke: #3a4869; stroke-width: 1; }
-.simulated { font-size: 1.1rem; color: #8b98b5; }
+.simulated { margin-left: auto; font-size: 1.2rem; color: #a3afc8; }
+.simulated + .tools { margin-left: 0; }
 
 .formula { display: flex; align-items: center; gap: 1rem; font-size: 2rem; font-weight: 500; font-stretch: 90%; }
 .frac { display: inline-flex; flex-direction: column; text-align: center; line-height: 1.32; }
 .frac > span:first-child { border-bottom: 2px solid #5d6e97; padding: 0 0.7rem 0.12rem; }
 .frac > span:last-child { padding: 0.12rem 0.7rem 0; }
 
-.stream { font-family: var(--font-mono); font-size: 0.98rem; line-height: 1.55; color: #b9c6e4; white-space: pre; }
 
 .pipeline { display: flex; align-items: stretch; }
-.pipeline li { flex: 1; position: relative; padding: 0.95rem 0.6rem 0 0; font-size: 1.13rem; line-height: 1.25; color: #7584a5; transition: color 0.5s; }
+.pipeline li { flex: 1; position: relative; padding: 0.95rem 0.6rem 0 0; font-size: 1.5rem; line-height: 1.25; color: #7584a5; transition: color 0.5s; }
 .pipeline li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #222c43; }
 .pipeline li::after { content: ''; position: absolute; left: 0; top: calc(1px - 0.31rem); width: 0.62rem; height: 0.62rem; border-radius: 50%; background: #33415f; transition: background 0.5s; }
 .pipeline li.on { color: var(--color-ink); }
@@ -152,8 +150,8 @@ body {
 
 /* ---------- result sheet ---------- */
 .sheet { height: 100%; display: grid; grid-template-rows: auto 1fr auto; background: #0a101e; border: 1px solid #1f2a43; border-radius: 0.6rem; overflow: hidden; }
-.sheet dt { font-size: 1.03rem; color: #8b98b5; }
-.sheet dd { font-size: 1.5rem; font-weight: 540; line-height: 1.25; }
+.sheet dt { font-size: 1.3rem; color: #8b98b5; }
+.sheet dd { font-size: 2rem; font-weight: 540; line-height: 1.25; }
 
 /* ---------- narrow windows: words below, picture above ---------- */
 @media (max-aspect-ratio: 6/5) {
@@ -170,7 +168,6 @@ body {
   .annotation span, .side .facts { display: none; }
   .annotation { max-width: 28vw; top: calc(var(--y) * 62%); }
   .formula { font-size: 1.3rem; }
-  .readout { display: none; }
   .app .intro-copy { left: 1.4rem; bottom: 16.5rem; width: 24rem; }
   .app .intro-more { left: 1.4rem; right: 1.4rem; bottom: 7.4rem; align-items: flex-start; gap: 1.1rem; text-align: left; }
   .app .intro-more ul { display: flex; gap: 1.2rem; font-size: 1.1rem; }

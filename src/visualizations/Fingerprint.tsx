@@ -13,9 +13,6 @@ export function FingerprintSide({ cue }: VizProps) {
   return (
     <Reveal show={cue >= 3} className="mt-auto flex flex-col gap-5">
       <Choice label="Profile shown" value={profile} options={[['both', 'Both'], ['a', 'Tablet A'], ['b', 'Tablet B']]} onChange={(v) => setState({ profile: v })} />
-      <p className="note">
-        Similar-looking tablets may respond differently, or may not. Whether this device can separate real formulations and coatings has to be established by experiment.
-      </p>
     </Reveal>
   );
 }
@@ -33,14 +30,13 @@ export function FingerprintMain({ cue }: VizProps) {
   const biggest = [...USABLE].sort((p, q) => Math.abs(q.a - q.b) - Math.abs(p.a - p.b)).slice(0, 3);
   return (
     <>
-      <Reveal show={cue >= 1} className="absolute inset-x-0 top-[39.5%] text-[1.4rem] font-semibold">
+      <Reveal show={cue >= 1} className="absolute inset-x-0 top-[39.5%] text-[1.6rem] font-semibold">
         <span className="absolute left-[36%] -translate-x-1/2" style={{ color: '#7ba6ff', opacity: show.a ? 1 : 0.35 }}>Tablet A</span>
         <span className="absolute left-[69.3%] -translate-x-1/2" style={{ color: SERIES.b, opacity: show.b ? 1 : 0.35 }}>Tablet B</span>
       </Reveal>
       <Reveal show={cue >= 1} className="absolute inset-x-0 bottom-0 h-[50%]">
-        <svg className="plot" viewBox="0 0 1000 388" role="img" aria-label="Normalized reflectance of two simulated tablets in nine channels">
-          <text className="strong" x="60" y="14" style={{ fontSize: 18 }}>Normalized reflectance</text>
-          <text className="small" x="960" y="14" textAnchor="end">Simulated profiles, not real medicines. Axis starts at 0.6.</text>
+        <svg className="plot" viewBox="0 0 1000 350" role="img" aria-label="Normalized reflectance of two simulated tablets in nine channels">
+          <text className="strong" x="60" y="14" style={{ fontSize: 22 }}>Reflectance</text>
           {[0.6, 0.7, 0.8, 0.9].map((v) => (
             <g key={v}>
               <line className={v === 0.6 ? 'axis' : 'grid'} x1="60" x2="960" y1={Y(v)} y2={Y(v)} />
@@ -55,11 +51,10 @@ export function FingerprintMain({ cue }: VizProps) {
                 <motion.rect x={X(i) - 11} width="22" fill="#f2b24a" initial={{ y: top, height: 0, opacity: 0 }}
                   animate={{ y: top, height: cue >= 3 && profile === 'both' ? gap / 0.35 * 262 : 0, opacity: 0.32 }} transition={{ delay: cue >= 3 ? i * 0.05 : 0, duration: 0.5 }} />
                 {biggest.includes(d) && (
-                  <motion.text className="small" x={X(i) + 17} y={(Y(d.a) + Y(d.b)) / 2 + 5} style={{ fill: '#f2b24a' }} initial={{ opacity: 0 }} animate={{ opacity: cue >= 3 && profile === 'both' ? 1 : 0 }}>{gap.toFixed(3)}</motion.text>
+                  <motion.text className="small" x={X(i) + 17} y={(Y(d.a) + Y(d.b)) / 2 + 5} style={{ fill: '#f2b24a' }} initial={{ opacity: 0 }} animate={{ opacity: cue >= 3 && profile === 'both' ? 1 : 0 }}>{gap.toFixed(2)}</motion.text>
                 )}
                 <rect x={X(i) - 15} y={Y(0.6) + 6} width="30" height="4" fill={d.c.color} />
                 <text className="strong" x={X(i)} y={Y(0.6) + 30} textAnchor="middle">{d.c.id}</text>
-                <text className="small" x={X(i)} y={Y(0.6) + 48} textAnchor="middle">{d.c.peak} nm</text>
               </g>
             );
           })}
@@ -73,7 +68,6 @@ export function FingerprintMain({ cue }: VizProps) {
               ))}
             </motion.g>
           ))}
-          <text className="small" x="60" y="384">F1, F8 and NIR are left out: too little LED light reaches them.</text>
         </svg>
       </Reveal>
     </>

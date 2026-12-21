@@ -30,7 +30,7 @@ export function Interface() {
           {stage.layout === 'side' && (
             <section className="side">
               <h1 className="headline">{stage.title}</h1>
-              {stage.explanation && <p className="lede">{stage.explanation}</p>}
+              {stage.explanation && <p className="sr-only">{stage.explanation}</p>}
               {Side && <Side cue={cue} />}
             </section>
           )}
@@ -39,7 +39,7 @@ export function Interface() {
       </AnimatePresence>
 
       <header className="topbar">
-        <div className="wordmark">AuthentiMed</div>
+        {index >= 3 && index <= 8 && <p className="simulated">Simulated data</p>}
         {!presenter && (
           <div className="tools">
             <Tool label="Restart demonstration (Home)" onClick={restart}><SkipBack /></Tool>
@@ -65,9 +65,7 @@ export function Interface() {
                 aria-current={s.id === index ? 'step' : undefined}
                 className={s.id === index ? 'now' : s.id < index ? 'done' : ''}
                 onClick={() => goTo(s.id)}
-              >
-                {two(s.id)}
-              </button>
+              />
             ))}
           </nav>
           <div className="move">
